@@ -39,9 +39,11 @@ Lần chạy đầu script tự tạo `venv/`, cài thư viện và giải nén 
 
 **Windows** (cmd hoặc PowerShell):
 
-```bat
-start.bat
+```powershell
+.\start.bat
 ```
+
+(Trong cmd gõ `start.bat`, hoặc nhấp đúp file trong Explorer.)
 
 **macOS / Linux:**
 
