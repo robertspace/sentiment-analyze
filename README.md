@@ -1,14 +1,14 @@
 # Sentiment Analyze
 
-Model đánh giá mức hài lòng của khách hàng (CSAT 1–5) qua tin nhắn mới nhất, có đọc ngữ cảnh hội thoại.
+Customer satisfaction (CSAT) model for Vietnamese conversations. It scores the customer's latest message on a 1–5 scale, reading the surrounding conversation for context.
 
-| Điểm | 1 | 2 | 3 | 4 | 5 |
+| Score | 1 | 2 | 3 | 4 | 5 |
 | --- | --- | --- | --- | --- | --- |
-| Ý nghĩa | Rất không hài lòng | Không hài lòng | Bình thường | Hài lòng | Rất hài lòng |
+| Meaning | Very dissatisfied | Dissatisfied | Neutral | Satisfied | Very satisfied |
 
-## Chạy
+## Run
 
-Cần Python 3.10–3.12 và [Git LFS](https://git-lfs.com).
+Requires Python 3.10–3.12 and [Git LFS](https://git-lfs.com).
 
 ```bash
 git lfs install
@@ -18,7 +18,7 @@ cd sentiment-analyze
 sh start.sh      # macOS / Linux
 ```
 
-Lần đầu script tự cài thư viện và giải nén model. Server chạy ở http://localhost:8100, thử trực tiếp tại `/docs`.
+The first run installs dependencies and unpacks the model. The server listens on http://localhost:8100; try it interactively at `/docs`.
 
 ## API
 
@@ -38,4 +38,4 @@ Lần đầu script tự cài thư viện và giải nén model. Server chạy �
 { "satisfaction": 2, "overall": "negative", "weighted_score": -0.44, "latency_ms": 38 }
 ```
 
-Tin cuối của khách được chấm, tối đa 20 tin gần nhất làm ngữ cảnh. `GET /health` kiểm tra trạng thái.
+The last customer message is scored, with up to 20 recent messages as context. `GET /health` reports status.
